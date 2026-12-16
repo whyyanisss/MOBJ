@@ -1,0 +1,40 @@
+#ifndef NETLIST_INSTANCE_H
+#define NETLIST_INSTANCE_H
+
+#include "Point.h"
+#include <string>
+#include <vector>
+
+namespace Netlist
+{
+
+    class Cell;
+    class Term;
+    class Net;
+
+    class Instance
+    {
+
+    public:
+      Cell *               owner_;
+      Cell *               masterCell_;
+      std::string          name_;
+      std::vector<Term *>  terms_;
+      Point                position_;
+
+    public: 
+                                  Instance      (Cell *owner, Cell *masterCell, std::string name);
+                                 ~Instance      ();
+            std::string           getName       () const;
+            Cell *                getCell       () const;
+            Cell *                getMasterCell () const;
+      const std::vector<Term *> & getTerms      () const;
+            Term *                getTerm       (std::string) const;
+            bool                  connect       (std::string, Net *);
+            void                  add           (Term *);
+            void                  remove        (Term *);
+            void                  setPosition   (const Point &);
+            void                  setPosition   (int x, int y);
+    };
+}
+#endif

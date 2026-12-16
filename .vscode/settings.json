@@ -1,0 +1,9 @@
+{
+    "cmake.sourceDirectory": "/home/slima/MOBJ/TME4/src",
+    "[cpp]": {
+        "editor.formatOnSave": false
+    },
+    "[c]": {
+        "editor.formatOnSave": false
+    }
+}

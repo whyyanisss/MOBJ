@@ -1,0 +1,8 @@
+/home/slima/MOBJ/TME4/build/../install/bin/tme45
+/home/slima/MOBJ/TME4/build/../install/include/Indentation.h
+/home/slima/MOBJ/TME4/build/../install/include/Term.h
+/home/slima/MOBJ/TME4/build/../install/include/Net.h
+/home/slima/MOBJ/TME4/build/../install/include/Instance.h
+/home/slima/MOBJ/TME4/build/../install/include/Point.h
+/home/slima/MOBJ/TME4/build/../install/include/Node.h
+/home/slima/MOBJ/TME4/build/../install/include/Cell.h

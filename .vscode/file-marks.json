@@ -1,0 +1,18 @@
+{
+  "TME4/src/Cell.cpp": "protected",
+  "TME4/src/Cell.h": "protected",
+  "TME4/src/CMakeLists.txt": "protected",
+  "TME4/src/Indentation.cpp": "protected",
+  "TME4/src/Indentation.h": "protected",
+  "TME4/src/Instance.cpp": "ok",
+  "TME4/src/Instance.h": "edit",
+  "TME4/src/Main.cpp": "edit",
+  "TME4/src/Net.cpp": "ok",
+  "TME4/src/Net.h": "edit",
+  "TME4/src/Node.cpp": "protected",
+  "TME4/src/Node.h": "protected",
+  "TME4/src/Point.cpp": "protected",
+  "TME4/src/Point.h": "protected",
+  "TME4/src/Term.cpp": "ok",
+  "TME4/src/Term.h": "edit"
+}
