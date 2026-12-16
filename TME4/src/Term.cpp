@@ -11,33 +11,77 @@
 
 namespace Netlist {
 
-            // Term::Term(Cell* cell, std::string name, Direction direction) 
-            // : node_(this)
-            // {}
+    Term::Term( Cell* cell, const std::string& name, Direction direction)
+    :owner_(cell), name_(name), direction_(direction), type_(External), net_(nullptr), node_(this)
+    {
+        cell -> add(this);
+    }
 
-            // Term::Term(Instance* instance, const Term* modelTerm)
-            // : node_(this)
-            // {}
+    Term::Term( Instance* instance, const Term* modelTerm)
+    :owner_(instance), name_(modelTerm-> getName()), direction_(modelTerm->getDirection()), type_(Internal), net_(nullptr), node_(this)
+    {
+        instance -> add(this);
+    }
 
-            // bool Term::isExternal() const
-            // {}
+    Term::~Term() {}
 
-            // bool Term::isInternal() const
-            // {}
-            // std::string Term::getName() const
-            // {}
-            // const Node* Term::getNode() const
-            // {}    // { return &node_ ;}
+    std::string Term::toString(Type type){
+        return (type == External)? "External":"Internal";
+    }
 
-            // Net* Term::getNet() const
-            // {}
-            // Cell* Term::getCell() const
-            // {} 
-            // Instance*  Term::getInstance ()
-            // {}   
-            // void Term::setNet(Net*)
-            // {}
+    std::string Term::toString(Direction direction)
+    {
+        switch(direction) {
+            case In:        return "In";        break;
+            case Out:       return "Out";       break;
+            case Inout:     return "Inout";     break;
+            case Tristate:  return "Tristate";  break;
+            case Transcv:   return "Transcv";   break;
+            default:        return "Unknown";   break;
+        }
+    }
 
+    Term::Direction Term::toDirection(std::string direction)
+    {
+        if(direction == "In")       return In;
+        if(direction == "Out")      return Out;
+        if(direction == "Inout")    return Inout;
+        if(direction == "Tristate") return Tristate;
+        if(direction == "Transcv")  return Transcv;
+        if(direction == "Unknown")  return Unknown;
+
+        return Unknown;
+    }
+
+    Cell* Term::getOwnerCell() const 
+    {
+        if (type_ == External)
+            return getCell();
+        
+        return getInstance()->getCell();
+    }
+
+
+    void Term::setNet(Net* net)
+    {
+        if( net_ == net) return ;
+        if( net_ != nullptr) net_->remove(&node_);
+        net_ = net;
+        if( net_ != nullptr) net_->add(&node_);
+    }
+
+    void Term::setNet(const std::string& name) 
+    {
+        setNet(getOwnerCell()-> getNet(name));
+    }
+
+    void Term::setPosition( const Point& point) {
+        node_.setPosition(point);
+    }
+
+    void Term::setPosition( int x, int y) {
+        node_.setPosition(x, y);
+    }
 }
 
 
