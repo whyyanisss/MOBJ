@@ -28,7 +28,7 @@ namespace Netlist {
   }
 
 
-  inline Net* Node::getNet () const { return term_->getNet(); }
+  Net* Node::getNet () const { return term_->getNet(); }
 
 
 // Node::toXml() à écrire ici.

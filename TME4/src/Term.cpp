@@ -23,7 +23,15 @@ namespace Netlist {
         instance -> add(this);
     }
 
-    Term::~Term() {}
+    Term::~Term() {
+        setNet(nullptr);
+        if(type_ == External)
+        {
+            getCell() -> remove(this);
+        } else {
+            getInstance() -> remove(this);
+        }
+    }
 
     std::string Term::toString(Type type){
         return (type == External)? "External":"Internal";
@@ -32,12 +40,12 @@ namespace Netlist {
     std::string Term::toString(Direction direction)
     {
         switch(direction) {
-            case In:        return "In";        break;
-            case Out:       return "Out";       break;
-            case Inout:     return "Inout";     break;
-            case Tristate:  return "Tristate";  break;
-            case Transcv:   return "Transcv";   break;
-            default:        return "Unknown";   break;
+            case In:        return "In";        
+            case Out:       return "Out";       
+            case Inout:     return "Inout";     
+            case Tristate:  return "Tristate";  
+            case Transcv:   return "Transcv";   
+            default:        return "Unknown";   
         }
     }
 

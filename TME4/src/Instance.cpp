@@ -7,7 +7,7 @@
 #include <vector>
 
 namespace Netlist {
-
+    std::vector<Term*> V;
     Instance::Instance( Cell* owner, Cell* masterCell, std::string name )
     :owner_(owner), masterCell_(masterCell), name_(name)
     {}
@@ -15,23 +15,35 @@ namespace Netlist {
     Instance::~Instance()
     {}
 
-    std:: string Instance::getName() const 
-    {}
+    const std:: string& Instance::getName() const 
+    {
+        return name_;
+    }
 
     Cell* Instance::getCell() const 
-    {}
+    {
+        return owner_;
+    }
 
     Cell* Instance::getMasterCell() const 
-    {}
+    {
+        return masterCell_;
+    }
 
     const std::vector<Term*>& Instance::getTerms() const
-    {}
+    {
+        return V;
+    }
 
-    Term* Instance::getTerm(std::string name) const
-    {}
+    Term* Instance::getTerm(const std::string& name) const
+    {
+        return nullptr;
+    }
 
-    bool Instance::connect(std::string name, Net*)
-    {}
+    bool Instance::connect(const std::string& name, Net*)
+    {
+        return false;
+    }
 
     void Instance::add(Term* term)
     {}
@@ -44,4 +56,9 @@ namespace Netlist {
 
     void Instance::setPosition(int x, int y)
     {}
+
+    Point Instance::getPosition()
+    {
+        return Point();
+    }
 }

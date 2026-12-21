@@ -45,12 +45,12 @@ namespace Netlist {
                      Cell*        getOwnerCell () const ; 
         inline       Instance*    getInstance  () const { return ( type_ == Internal) ?  static_cast<Instance*>(owner_) : nullptr; };
         inline       Direction    getDirection () const { return direction_; };
-        inline       Point        getPosition  () const { node_.getPosition(); };
+        inline       Point        getPosition  () const { return node_.getPosition(); };
         inline       Type         getType      () const { return type_; };
 
                     void         setNet       ( Net* );
                     void         setNet       ( const std::string& );
-        inline       void        setDirection ( Direction ) { direction_ = Direction; };
+        inline      void         setDirection ( Direction direction ) { direction_ = direction; };
                     void         setPosition  ( const Point& );
                     void         setPosition  ( int x, int y );
 
