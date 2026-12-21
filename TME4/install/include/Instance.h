@@ -15,7 +15,7 @@ namespace Netlist
     class Instance
     {
 
-    public:
+    private:
       Cell *               owner_;
       Cell *               masterCell_;
       std::string          name_;
@@ -35,7 +35,7 @@ namespace Netlist
             void                  remove        (Term *);
             void                  setPosition   (const Point &);
             void                  setPosition   (int x, int y);
-            Point                 getPosition   ();
+            Point                 getPosition   () const;
     };
 }
 #endif
