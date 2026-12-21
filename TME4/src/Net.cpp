@@ -9,7 +9,15 @@
 
 
 namespace Netlist {
-    std::vector<Node*> V2;
+    
+    Net::Net(Cell* cell, const std::string& name, Term::Type type)
+    {
+
+    }
+    Net::~Net()
+    {
+
+    }
     Cell* Net::getCell() const
     { 
         return owner_;
@@ -32,7 +40,7 @@ namespace Netlist {
     
     const std::vector<Node*>& Net::getNodes() const
     {
-        return V2;
+        return nodes_;
     }
 
     size_t Net::getFreeNodeId() const

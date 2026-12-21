@@ -25,16 +25,17 @@ namespace Netlist
     public: 
                                   Instance      (Cell *owner, Cell *masterCell, std::string name);
                                  ~Instance      ();
-            std::string           getName       () const;
+      const std::string&          getName       () const;
             Cell *                getCell       () const;
             Cell *                getMasterCell () const;
       const std::vector<Term *> & getTerms      () const;
-            Term *                getTerm       (std::string) const;
-            bool                  connect       (std::string, Net *);
+            Term *                getTerm       (const std::string&) const;
+            bool                  connect       (const std::string&, Net *);
             void                  add           (Term *);
             void                  remove        (Term *);
             void                  setPosition   (const Point &);
             void                  setPosition   (int x, int y);
+            Point                 getPosition   ();
     };
 }
 #endif

@@ -1,3 +1,4 @@
 clear
+cd build
 make install
-./install/bin/tm45
+../install/bin/tme45

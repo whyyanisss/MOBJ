@@ -21,6 +21,8 @@ class Net {
       std::vector<Node*>  nodes_;
 
     public : 
+                                Net           (Cell*, const std::string&, Term::Type);
+                               ~Net           ();
             Cell*               getCell       () const;
       const std::string&        getName       () const;
             unsigned int        getId         () const;
