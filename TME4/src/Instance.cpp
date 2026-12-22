@@ -10,55 +10,63 @@ namespace Netlist {
 
     Instance::Instance( Cell* owner, Cell* masterCell, std::string name )
     :owner_(owner), masterCell_(masterCell), name_(name)
-    {}
+    {
+        std::vector<Term*> masterCellTerms = masterCell -> getTerms();
+        for( size_t i = 0; i!= masterCellTerms.size(); ++i )
+        {
+            new Term(this, masterCellTerms.at(i) );
+        }
+        owner_ -> add(this);
+    }
 
     Instance::~Instance()
-    {}
-
-    const std:: string& Instance::getName() const 
     {
-        return name_;
-    }
-
-    Cell* Instance::getCell() const 
-    {
-        return owner_;
-    }
-
-    Cell* Instance::getMasterCell() const 
-    {
-        return masterCell_;
-    }
-
-    const std::vector<Term*>& Instance::getTerms() const
-    {
-        return terms_;
+        while( not terms_.empty() )
+        {
+            delete terms_[0];
+        }
+        owner_ -> remove(this);
     }
 
     Term* Instance::getTerm(const std::string& name) const
     {
+        for( size_t i = 0; i != terms_.size(); ++i) 
+        {
+            if(name == terms_.at(i) -> getName())
+            {
+                return terms_.at(i);
+            }
+        }
         return nullptr;
     }
 
-    bool Instance::connect(const std::string& name, Net*)
+    bool Instance::connect(const std::string& name, Net* net)
     {
+        if(getTerm(name) != nullptr)
+        {
+            getTerm(name) -> setNet(net);
+            return true;
+        }
         return false;
     }
 
     void Instance::add(Term* term)
-    {}
+    {
+        if(getTerm(term -> getName()) == nullptr) terms_.push_back(term);
+        else    std::cerr << "Error Term already exist !" << std::endl;
+    }
 
     void Instance::remove(Term* term)
-    {}
-
-    void Instance::setPosition(const Point&)
-    {}
-
-    void Instance::setPosition(int x, int y)
-    {}
-
-    Point Instance::getPosition() const
     {
-        return Point();
+        for( size_t i = 0; i != terms_.size(); ++i) 
+        {
+            if(term -> getName() == terms_.at(i) -> getName()) 
+            {
+                std::swap(terms_.at(i), terms_.back() );
+                break;
+            }
+        }
+        terms_.pop_back();
     }
+
 }

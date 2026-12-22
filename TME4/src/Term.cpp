@@ -33,10 +33,6 @@ namespace Netlist {
         }
     }
 
-    std::string Term::toString(Type type){
-        return (type == External)? "External":"Internal";
-    }
-
     std::string Term::toString(Direction direction)
     {
         switch(direction) {
@@ -78,18 +74,6 @@ namespace Netlist {
         if( net_ != nullptr) net_->add(&node_);
     }
 
-    void Term::setNet(const std::string& name) 
-    {
-        setNet(getOwnerCell()-> getNet(name));
-    }
-
-    void Term::setPosition( const Point& point) {
-        node_.setPosition(point);
-    }
-
-    void Term::setPosition( int x, int y) {
-        node_.setPosition(x, y);
-    }
 }
 
 

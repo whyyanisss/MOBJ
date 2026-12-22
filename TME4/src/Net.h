@@ -8,29 +8,29 @@
 
 namespace Netlist {
 
-class Cell;
-class Node;
+      class Cell;
+      class Node;
 
-class Net {
+      class Net {
 
-    private : 
-      Cell*               owner_;
-      std::string         name_;
-      unsigned int        id_;
-      Term::Type          type_;
-      std::vector<Node*>  nodes_;
+      private : 
+        Cell*               owner_;
+        std::string         name_;
+        unsigned int        id_;
+        Term::Type          type_;
+        std::vector<Node*>  nodes_;
 
-    public : 
-                                Net           (Cell*, const std::string&, Term::Type);
-                               ~Net           ();
-            Cell*               getCell       () const;
-      const std::string&        getName       () const;
-            unsigned int        getId         () const;
-            Term::Type          getType       () const;
-      const std::vector<Node*>& getNodes      () const;
-            size_t              getFreeNodeId () const;
-            void                add           ( Node* );
-            bool                remove        ( Node* );
-};
+      public : 
+                                         Net           (Cell*, const std::string&, Term::Type);
+                                        ~Net           ();
+        inline       Cell*               getCell       () const { return owner_; };
+        inline const std::string&        getName       () const { return name_; };
+        inline       unsigned int        getId         () const { return id_; };
+        inline       Term::Type          getType       () const { return type_; };
+        const        std::vector<Node*>& getNodes      () const { return nodes_; };
+                     size_t              getFreeNodeId () const;
+                     void                add           ( Node* );
+                     bool                remove        ( Node* );
+      };
 }
 #endif
