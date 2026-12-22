@@ -64,17 +64,11 @@ namespace Netlist {
     {
         if(node == nullptr) return;
         size_t FreeNodeId = getFreeNodeId();
-        if(node-> getId() == Node::noid) 
-        {
-            node -> setId(FreeNodeId);
-        } else {
-            nodes_.at(node-> getId()) = node ;
-        }
-
-        if( FreeNodeId == nodes_.size()) nodes_.push_back(node);
-        else  nodes_.at(FreeNodeId) = node;
+        if(node-> getId() == Node::noid) node -> setId(FreeNodeId);
 
         if( node-> getId() >= nodes_.size()) nodes_.resize(node-> getId() +1);
+
+        nodes_.at(node-> getId()) = node;
     }
 
     bool Net::remove(Node* node)
