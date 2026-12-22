@@ -23,7 +23,7 @@ namespace Netlist
       Point                position_;
 
     public: 
-                                        Instance      (Cell *owner, Cell *masterCell, std::string name);
+                                        Instance      (Cell *owner, Cell *masterCell, const std::string& name);
                                        ~Instance      ();
       inline const std::string&         getName       () const { return name_; };
       inline       Cell*                getCell       () const { return owner_; };

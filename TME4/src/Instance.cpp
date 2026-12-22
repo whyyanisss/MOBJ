@@ -5,10 +5,11 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
 
 namespace Netlist {
 
-    Instance::Instance( Cell* owner, Cell* masterCell, std::string name )
+    Instance::Instance( Cell* owner, Cell* masterCell, const std::string& name )
     :owner_(owner), masterCell_(masterCell), name_(name)
     {
         std::vector<Term*> masterCellTerms = masterCell -> getTerms();
@@ -60,13 +61,13 @@ namespace Netlist {
     {
         for( size_t i = 0; i != terms_.size(); ++i) 
         {
-            if(term -> getName() == terms_.at(i) -> getName()) 
+            if(term == terms_.at(i)) 
             {
                 std::swap(terms_.at(i), terms_.back() );
+                terms_.pop_back();
                 break;
             }
         }
-        terms_.pop_back();
     }
 
 }
