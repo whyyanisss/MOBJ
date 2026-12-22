@@ -597,10 +597,15 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
+  /usr/include/c++/13/backward/auto_ptr.h \
   /usr/include/c++/13/backward/binders.h \
   /usr/include/c++/13/bit \
+  /usr/include/c++/13/bits/align.h \
   /usr/include/c++/13/bits/alloc_traits.h \
+  /usr/include/c++/13/bits/allocated_ptr.h \
   /usr/include/c++/13/bits/allocator.h \
+  /usr/include/c++/13/bits/atomic_base.h \
+  /usr/include/c++/13/bits/atomic_lockfree_defines.h \
   /usr/include/c++/13/bits/basic_ios.h \
   /usr/include/c++/13/bits/basic_ios.tcc \
   /usr/include/c++/13/bits/basic_string.h \
@@ -638,6 +643,10 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/c++/13/bits/range_access.h \
   /usr/include/c++/13/bits/refwrap.h \
   /usr/include/c++/13/bits/requires_hosted.h \
+  /usr/include/c++/13/bits/shared_ptr.h \
+  /usr/include/c++/13/bits/shared_ptr_atomic.h \
+  /usr/include/c++/13/bits/shared_ptr_base.h \
+  /usr/include/c++/13/bits/sstream.tcc \
   /usr/include/c++/13/bits/std_abs.h \
   /usr/include/c++/13/bits/stl_algobase.h \
   /usr/include/c++/13/bits/stl_bvector.h \
@@ -647,12 +656,15 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/13/bits/stl_iterator_base_types.h \
   /usr/include/c++/13/bits/stl_pair.h \
+  /usr/include/c++/13/bits/stl_raw_storage_iter.h \
+  /usr/include/c++/13/bits/stl_tempbuf.h \
   /usr/include/c++/13/bits/stl_uninitialized.h \
   /usr/include/c++/13/bits/stl_vector.h \
   /usr/include/c++/13/bits/streambuf.tcc \
   /usr/include/c++/13/bits/streambuf_iterator.h \
   /usr/include/c++/13/bits/string_view.tcc \
   /usr/include/c++/13/bits/stringfwd.h \
+  /usr/include/c++/13/bits/unique_ptr.h \
   /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/uses_allocator_args.h \
   /usr/include/c++/13/bits/utility.h \
@@ -668,8 +680,10 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/c++/13/debug/assertions.h \
   /usr/include/c++/13/debug/debug.h \
   /usr/include/c++/13/exception \
+  /usr/include/c++/13/ext/aligned_buffer.h \
   /usr/include/c++/13/ext/alloc_traits.h \
   /usr/include/c++/13/ext/atomicity.h \
+  /usr/include/c++/13/ext/concurrence.h \
   /usr/include/c++/13/ext/numeric_traits.h \
   /usr/include/c++/13/ext/string_conversions.h \
   /usr/include/c++/13/ext/type_traits.h \
@@ -678,9 +692,13 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/c++/13/iosfwd \
   /usr/include/c++/13/iostream \
   /usr/include/c++/13/istream \
+  /usr/include/c++/13/memory \
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
+  /usr/include/c++/13/pstl/execution_defs.h \
+  /usr/include/c++/13/pstl/glue_memory_defs.h \
   /usr/include/c++/13/pstl/pstl_config.h \
+  /usr/include/c++/13/sstream \
   /usr/include/c++/13/stdexcept \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
@@ -700,6 +718,7 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
   /usr/include/time.h \
@@ -724,6 +743,8 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
@@ -783,7 +804,8 @@ CMakeFiles/tme45.dir/Main.cpp.o: /home/slima/MOBJ/TME4/src/Main.cpp \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/tme45.dir/Net.cpp.o: /home/slima/MOBJ/TME4/src/Net.cpp \
   /home/slima/MOBJ/TME4/src/Cell.h \
@@ -1582,6 +1604,20 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/c++/13/limits:
 
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+
+/usr/include/stdint.h:
+
+/usr/include/c++/13/sstream:
+
+/usr/include/c++/13/ext/concurrence.h:
+
+/usr/include/c++/13/bits/shared_ptr_base.h:
+
+/usr/include/c++/13/bits/shared_ptr_atomic.h:
+
+/usr/include/c++/13/backward/auto_ptr.h:
+
 /home/slima/MOBJ/TME4/src/Instance.cpp:
 
 /home/slima/MOBJ/TME4/src/Indentation.cpp:
@@ -1589,6 +1625,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
 /usr/include/x86_64-linux-gnu/sys/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
 
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
@@ -1610,6 +1648,10 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
+/usr/include/c++/13/bits/unique_ptr.h:
+
+/usr/include/c++/13/bits/align.h:
+
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
@@ -1622,11 +1664,15 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
 
+/usr/include/c++/13/bits/stl_tempbuf.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
+
+/usr/include/c++/13/bits/stl_raw_storage_iter.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/error_t.h:
 
@@ -1650,9 +1696,13 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
+/usr/include/c++/13/pstl/glue_memory_defs.h:
+
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
 /home/slima/MOBJ/TME4/src/Node.cpp:
+
+/usr/include/c++/13/bits/shared_ptr.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
@@ -1671,6 +1721,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 
 /usr/include/x86_64-linux-gnu/bits/locale.h:
+
+/usr/include/c++/13/memory:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:
 
@@ -1712,6 +1764,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /home/slima/MOBJ/TME4/src/Net.h:
 
+/usr/include/c++/13/bits/sstream.tcc:
+
 /usr/include/c++/13/cwctype:
 
 /usr/include/c++/13/bits/predefined_ops.h:
@@ -1751,6 +1805,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 /usr/include/c++/13/bits/basic_ios.h:
 
 /home/slima/MOBJ/TME4/src/Cell.cpp:
+
+/usr/include/c++/13/pstl/execution_defs.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h:
 
@@ -1858,6 +1914,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/c++/13/bits/uses_allocator.h:
 
+/usr/include/c++/13/bits/atomic_base.h:
+
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/include/c++/13/bits/new_allocator.h:
@@ -1870,11 +1928,15 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/c++/13/bits/vector.tcc:
 
+/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
 
 /usr/include/c++/13/cerrno:
 
 /usr/include/stdio.h:
+
+/usr/include/c++/13/bits/allocated_ptr.h:
 
 /usr/include/c++/13/clocale:
 
@@ -1958,6 +2020,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 
 /usr/include/linux/errno.h:
 
+/usr/include/c++/13/ext/aligned_buffer.h:
+
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
 
 /usr/include/locale.h:
@@ -1967,6 +2031,8 @@ CMakeFiles/tme45.dir/Term.cpp.o: /home/slima/MOBJ/TME4/src/Term.cpp \
 /usr/include/sched.h:
 
 /usr/include/stdlib.h:
+
+/usr/include/c++/13/bits/atomic_lockfree_defines.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 

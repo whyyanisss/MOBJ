@@ -63,8 +63,7 @@ namespace Netlist {
 
     void Net::toXml(std::ostream& stream) const 
     {
-        stream << indent << "<net name=\"" << name_ << "\" type=\"" << Term::toString(type_) << "\">\n" ;
-        stream << indent++;
+        stream << indent++ << "<net name=\"" << name_ << "\" type=\"" << Term::toString(type_) << "\">\n" ;
         for(size_t i = 0; i != nodes_.size(); ++i)
         {
             if(nodes_.at(i) != nullptr)
@@ -72,7 +71,7 @@ namespace Netlist {
                 nodes_.at(i) -> toXml(stream);
             }
         }
-        stream << --indent;
+        stream << --indent << "</net>\n";
     }
 
 }

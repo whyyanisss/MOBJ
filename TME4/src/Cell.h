@@ -38,7 +38,7 @@ namespace Netlist {
                    void                    remove       ( Net* );
                    bool                    connect      ( const std::string& name, Net* net );
                    unsigned int            newNetId     ();
-                   void                    toXml        (std::ostream&);
+                   void                    toXml        (std::ostream&) const;
     private:
       static  std::vector<Cell*>      cells_;
               std::string             name_;

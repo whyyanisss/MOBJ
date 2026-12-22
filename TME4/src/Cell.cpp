@@ -173,18 +173,10 @@ namespace Netlist {
   { return maxNetIds_++; }
 
 
-  // Cell::toXml() à écrire ici...
-  // Écris <?xml version="1.0"?>, sans indentation.
-  // Écris <cell name="halfadder">, puis augmente l'indentation.
-  // Écris trois blocs, dans cet ordre :
-  // <terms>, chaque Term, </terms> : réutilise tes deux lignes de tout à l'heure ;
-  // <instances>, chaque Instance, </instances> ;
-  // <nets>, chaque Net, </nets>.
-  // Diminue l'indentation, puis écris </cell>.
-  void  Cell::toXml ( std::ostream& stream )
+  void  Cell::toXml ( std::ostream& stream ) const
   {
     stream << "<?xml version=\"1.0\"?>\n";
-    stream << "cell name=\"" << name_ << "\">\n";
+    stream << indent++ << "<cell name=\"" << name_ << "\">\n";
 
     stream << indent++ << "<terms>\n";
     for(size_t i = 0; i!= terms_.size(); ++i) terms_.at(i) -> toXml(stream);

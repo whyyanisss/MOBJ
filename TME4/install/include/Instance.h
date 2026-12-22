@@ -4,6 +4,7 @@
 #include "Point.h"
 #include <string>
 #include <vector>
+#include <iosfwd>
 
 namespace Netlist
 {
@@ -18,9 +19,9 @@ namespace Netlist
     private:
       Cell*               owner_;
       Cell*               masterCell_;
-      std::string          name_;
+      std::string         name_;
       std::vector<Term*>  terms_;
-      Point                position_;
+      Point               position_;
 
     public: 
                                         Instance      (Cell *owner, Cell *masterCell, const std::string& name);
@@ -36,6 +37,7 @@ namespace Netlist
       inline       void                 setPosition   (const Point& point) { position_ = point; };
       inline       void                 setPosition   (int x, int y) { position_ = Point(x,y); };
       inline       Point                getPosition   () const {return position_;};
+                   void                 toXml         (std::ostream&) const;
     };
 }
 #endif

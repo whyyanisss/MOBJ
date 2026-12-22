@@ -4,6 +4,7 @@
 
 #include <string>
 #include "Node.h"
+#include <iosfwd>
 
 namespace Netlist {
 
@@ -53,7 +54,7 @@ namespace Netlist {
         inline        void         setDirection ( Direction direction ) { direction_ = direction; };
         inline        void         setPosition  ( const Point& point) { node_.setPosition(point);};
         inline        void         setPosition  ( int x, int y ) { node_.setPosition(x, y);};
-
+                      void         toXml        (std::ostream&) const;
   };
 }
 #endif

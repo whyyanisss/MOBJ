@@ -5,6 +5,7 @@
 #include "Term.h"
 #include <string>
 #include <vector>
+#include <iosfwd>
 
 namespace Netlist {
 
@@ -31,6 +32,7 @@ namespace Netlist {
                      size_t              getFreeNodeId () const;
                      void                add           ( Node* );
                      bool                remove        ( Node* );
+                     void                toXml         (std::ostream&) const;
       };
 }
 #endif
