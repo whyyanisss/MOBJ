@@ -62,12 +62,21 @@ namespace Netlist {
 
     void Net::add(Node* node) 
     {
+        size_t nodeId = node-> getId() ;
+        
         if(node == nullptr) return;
         size_t FreeNodeId = getFreeNodeId();
-        if(node-> getId() == Node::noid) node -> setId(FreeNodeId);
+        if(nodeId == Node::noid) 
+        {
+            node -> setId(FreeNodeId);
+        } else {
+            nodes_.at(nodeId) = node ;
+        }
 
         if( FreeNodeId == nodes_.size()) nodes_.push_back(node);
         else  nodes_.at(FreeNodeId) = node;
+
+        if( nodeId >= nodes_.size()) nodes_.resize(nodeId +1);
     }
 
     bool Net::remove(Node* node)

@@ -30,6 +30,10 @@ using namespace Netlist ;
         std::cout << "A: remove net" << std::endl;
         if( termA.getNet() == nullptr)
             std::cout << "TermA node disconnected"<< std::endl;
+        
+        termA.setNet("net");
+        std::cout << "A: setNet()" << std::endl;
+        std::cout << "TermA node id : " << termA.getNode()->getId() << std::endl;
 
         return 0;    
     }
