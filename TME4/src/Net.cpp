@@ -27,30 +27,6 @@ namespace Netlist {
         }
         owner_ -> remove(this);
     }
-    Cell* Net::getCell() const
-    { 
-        return owner_;
-    }
-
-    const std::string& Net::getName() const
-    { 
-        return name_; 
-    }
-
-    unsigned int Net::getId() const
-    { 
-        return id_;
-    }
-
-    Term::Type Net::getType() const
-    {
-        return type_;
-    }
-    
-    const std::vector<Node*>& Net::getNodes() const
-    {
-        return nodes_;
-    }
 
     size_t Net::getFreeNodeId() const
     {

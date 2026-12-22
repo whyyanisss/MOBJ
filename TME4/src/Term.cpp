@@ -74,6 +74,11 @@ namespace Netlist {
         if( net_ != nullptr) net_->add(&node_);
     }
 
+    void Term::setNet(const std::string& name)
+    { 
+        setNet(getOwnerCell()-> getNet(name)); 
+    }
+
 }
 
 

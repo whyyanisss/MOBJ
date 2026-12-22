@@ -16,26 +16,26 @@ namespace Netlist
     {
 
     private:
-      Cell *               owner_;
-      Cell *               masterCell_;
+      Cell*               owner_;
+      Cell*               masterCell_;
       std::string          name_;
-      std::vector<Term *>  terms_;
+      std::vector<Term*>  terms_;
       Point                position_;
 
     public: 
-                                  Instance      (Cell *owner, Cell *masterCell, std::string name);
-                                 ~Instance      ();
-      const std::string&          getName       () const;
-            Cell *                getCell       () const;
-            Cell *                getMasterCell () const;
-      const std::vector<Term *> & getTerms      () const;
-            Term *                getTerm       (const std::string&) const;
-            bool                  connect       (const std::string&, Net *);
-            void                  add           (Term *);
-            void                  remove        (Term *);
-            void                  setPosition   (const Point &);
-            void                  setPosition   (int x, int y);
-            Point                 getPosition   () const;
+                                        Instance      (Cell *owner, Cell *masterCell, std::string name);
+                                       ~Instance      ();
+      inline const std::string&         getName       () const { return name_; };
+      inline       Cell*                getCell       () const { return owner_; };
+      inline       Cell*                getMasterCell () const { return masterCell_;};
+      inline const std::vector<Term *>& getTerms      () const { return terms_;};
+                   Term*                getTerm       (const std::string&) const;
+                   bool                 connect       (const std::string&, Net *);
+                   void                 add           (Term *);
+                   void                 remove        (Term *);
+      inline       void                 setPosition   (const Point& point) { position_ = point; };
+      inline       void                 setPosition   (int x, int y) { position_ = Point(x,y); };
+      inline       Point                getPosition   () const {return position_;};
     };
 }
 #endif

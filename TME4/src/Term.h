@@ -49,7 +49,7 @@ namespace Netlist {
         inline        Type         getType      () const { return type_; };
 
                       void         setNet       ( Net* );
-        inline        void         setNet       ( const std::string& name) { setNet(getOwnerCell()-> getNet(name)); };
+                      void         setNet       ( const std::string& );
         inline        void         setDirection ( Direction direction ) { direction_ = direction; };
         inline        void         setPosition  ( const Point& point) { node_.setPosition(point);};
         inline        void         setPosition  ( int x, int y ) { node_.setPosition(x, y);};
