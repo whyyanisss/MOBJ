@@ -79,6 +79,12 @@ namespace Netlist {
         setNet(getOwnerCell()-> getNet(name)); 
     }
 
+    //<term name="i0" direction="In"/>
+    void  Term::toXml ( std::ostream& stream ) const
+    {
+        stream << indent   << "<term name=\"" << name_ << "\" direction=\"" << toString(direction_) <<"\"/>\n";
+    }
+
 }
 
 

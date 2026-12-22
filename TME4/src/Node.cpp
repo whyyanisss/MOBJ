@@ -32,6 +32,13 @@ namespace Netlist {
 
 
 // Node::toXml() à écrire ici.
-
+//Term de la Cell : <node term="a" id="0" x="0" y="0"/>
+//Term d'une Instance : <node term="i0" instance="xor2_1" id="1" x="0" y="0"/>
+  void Node::toXml(std::ostream& stream) const 
+  {
+    stream << indent << "<node term=\"" << term_ ->getName() << "\" ";
+    if(term_ -> getInstance() != nullptr) stream << "instance=\"" << term_ -> getInstance() -> getName() << "\" ";
+    stream << "id=\"" << id_ << "\" x=\"" << position_.getX() << "\" y=\"" << position_.getY() << "\"/>\n";
+  }
 
 }  // Netlist namespace.

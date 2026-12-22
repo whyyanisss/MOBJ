@@ -70,4 +70,10 @@ namespace Netlist {
         }
     }
 
+    //<instance name="xor2_1" mastercell="xor2" x="0" y="0"/>
+    void Instance::toXml(std::ostream& stream) const
+    {
+        stream << indent << "<instance name=\"" << name_ << "\" mastercell=\"" << masterCell_ ->getName() << "\" x=\"" << position_.getX() << "\" y=\"" << position_.getY() << "\"/>\n";
+    }
+
 }
