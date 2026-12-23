@@ -37,7 +37,6 @@ namespace Netlist {
   inline  std::ostream& operator<< ( std::ostream& stream, const Point& p )
   { stream << "<Point " << p.getX() << " " << p.getY() << ">"; return stream; }
 
-         void   toXml            (std::ostream&);
 }  // Netlist namespace.
 
 #endif  // NETLIST_POINT_H
