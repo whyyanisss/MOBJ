@@ -86,15 +86,15 @@ int main ( int argc, char* argv[] )
   fa_hal_1 -> connect("a", fa_a);
   fa_hal_1 -> connect("b", fa_b);
   fa_hal_1 -> connect("sout", fa_sout_1);
-  fa_hal_1 -> connect("carry", fa_carry_1);
+  fa_hal_1 -> connect("cout", fa_carry_1);
   fa_hal_2 -> connect("a", fa_cin);
   fa_hal_2 -> connect("b", fa_sout_1);
   fa_hal_2 -> connect("sout", fa_sout);
-  fa_hal_2 -> connect("carry", fa_carry_2);
-  fa_or2 -> connect("i0", fa_carry_1 );
-  fa_or2 -> connect("i1", fa_carry_2);
+  fa_hal_2 -> connect("cout", fa_carry_2);
+  fa_or2 -> connect("i1", fa_carry_1 );
+  fa_or2 -> connect("i0", fa_carry_2);
   fa_or2 -> connect("q", fa_cout);
   fulladder -> toXml( cout );
-  
+
   return 0;
 }
