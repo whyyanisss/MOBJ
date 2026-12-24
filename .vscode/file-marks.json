@@ -14,5 +14,6 @@
   "TME4/src/Point.cpp": "protected",
   "TME4/src/Point.h": "protected",
   "TME4/src/Term.cpp": "ok",
-  "TME4/src/Term.h": "edit"
+  "TME4/src/Term.h": "edit",
+  "TME7/src/Shape_fromXml.cpp": "protected"
 }
