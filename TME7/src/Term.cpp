@@ -7,7 +7,10 @@
 
 #include <string>
 
+#include  "XmlUtil.h"
+#include <iostream>
 
+using namespace std;
 
 namespace Netlist {
 

@@ -1,4 +1,4 @@
 clear
 cd build
 make install
-../install/bin/tme45
+../install/bin/tme7

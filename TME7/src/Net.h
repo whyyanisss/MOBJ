@@ -33,7 +33,7 @@ namespace Netlist {
                      void                add           ( Node* );
                      bool                remove        ( Node* );
                      void                toXml         (std::ostream&) const;
-                     Net*                Net::fromXml  ( Cell* cell, xmlTextReaderPtr reader );
+        static       Net*                fromXml       ( Cell* cell, xmlTextReaderPtr reader );
       };
 }
 #endif

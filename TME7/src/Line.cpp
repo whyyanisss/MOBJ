@@ -6,6 +6,10 @@
 #include "Net.h"
 
 
+#include <iostream>
+
+using namespace std;
+
 namespace Netlist {
 
   using namespace std;

@@ -24,21 +24,21 @@ namespace Netlist
       Point               position_;
 
     public: 
-                                        Instance          (Cell *owner, Cell *masterCell, const std::string& name);
-                                       ~Instance          ();
-      inline const std::string&         getName           () const { return name_; };
-      inline       Cell*                getCell           () const { return owner_; };
-      inline       Cell*                getMasterCell     () const { return masterCell_;};
-      inline const std::vector<Term *>& getTerms          () const { return terms_;};
-                   Term*                getTerm           (const std::string&) const;
-                   bool                 connect           (const std::string&, Net *);
-                   void                 add               (Term *);
-                   void                 remove            (Term *);
-      inline       void                 setPosition       (const Point& point) { position_ = point; };
-      inline       void                 setPosition       (int x, int y) { position_ = Point(x,y); };
-      inline       Point                getPosition       () const {return position_;};
-                   void                 toXml             (std::ostream&) const;
-                   Instance*            Instance::fromXml ( Cell* cell, xmlTextReaderPtr reader );
+                                        Instance      (Cell *owner, Cell *masterCell, const std::string& name);
+                                       ~Instance      ();
+      inline const std::string&         getName       () const { return name_; };
+      inline       Cell*                getCell       () const { return owner_; };
+      inline       Cell*                getMasterCell () const { return masterCell_;};
+      inline const std::vector<Term *>& getTerms      () const { return terms_;};
+                   Term*                getTerm       (const std::string&) const;
+                   bool                 connect       (const std::string&, Net *);
+                   void                 add           (Term *);
+                   void                 remove        (Term *);
+      inline       void                 setPosition   (const Point& point) { position_ = point; };
+      inline       void                 setPosition   (int x, int y) { position_ = Point(x,y); };
+      inline       Point                getPosition   () const {return position_;};
+                   void                 toXml         (std::ostream&) const;
+      static       Instance*            fromXml       ( Cell* cell, xmlTextReaderPtr reader );
     };
 }
 #endif

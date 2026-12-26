@@ -3,10 +3,15 @@
 #include "Cell.h"
 #include "Term.h"
 #include "Node.h"
+#include "Line.h"
 
 #include <vector>
 #include <string>
 
+#include  "XmlUtil.h"
+#include <iostream>
+
+using namespace std;
 
 namespace Netlist {
     

@@ -1,7 +1,10 @@
 // -*- explicit-buffer-name: "Indentation.cpp<M1-MOBJ/4-5>" -*-
 
 #include "Indentation.h"
+#include  "XmlUtil.h"
+#include <iostream>
 
+using namespace std;
 
 namespace Netlist {
 

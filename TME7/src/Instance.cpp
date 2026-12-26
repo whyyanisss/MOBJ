@@ -7,6 +7,11 @@
 #include <vector>
 #include <iostream>
 
+#include  "XmlUtil.h"
+
+
+using namespace std;
+
 namespace Netlist {
 
     Instance::Instance( Cell* owner, Cell* masterCell, const std::string& name )

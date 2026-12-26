@@ -1,132 +1,132 @@
 
 
-  Shape* Shape::fromXml ( Symbol* owner, xmlTextReaderPtr reader )
-  {
-  // Factory-like method.
-    const xmlChar* boxTag     = xmlTextReaderConstString   ( reader, (const xmlChar*)"box"     );
-    const xmlChar* ellipseTag = xmlTextReaderConstString   ( reader, (const xmlChar*)"ellipse" );
-    const xmlChar* arcTag     = xmlTextReaderConstString   ( reader, (const xmlChar*)"arc"     );
-    const xmlChar* lineTag    = xmlTextReaderConstString   ( reader, (const xmlChar*)"line"    );
-    const xmlChar* termTag    = xmlTextReaderConstString   ( reader, (const xmlChar*)"term"    );
-    const xmlChar* nodeName   = xmlTextReaderConstLocalName( reader );
-    Shape*         shape      = NULL;
+  // Shape* Shape::fromXml ( Symbol* owner, xmlTextReaderPtr reader )
+  // {
+  // // Factory-like method.
+  //   const xmlChar* boxTag     = xmlTextReaderConstString   ( reader, (const xmlChar*)"box"     );
+  //   const xmlChar* ellipseTag = xmlTextReaderConstString   ( reader, (const xmlChar*)"ellipse" );
+  //   const xmlChar* arcTag     = xmlTextReaderConstString   ( reader, (const xmlChar*)"arc"     );
+  //   const xmlChar* lineTag    = xmlTextReaderConstString   ( reader, (const xmlChar*)"line"    );
+  //   const xmlChar* termTag    = xmlTextReaderConstString   ( reader, (const xmlChar*)"term"    );
+  //   const xmlChar* nodeName   = xmlTextReaderConstLocalName( reader );
+  //   Shape*         shape      = NULL;
 
-    if (boxTag     == nodeName) shape =     BoxShape::fromXml( owner, reader );
-    if (ellipseTag == nodeName) shape = EllipseShape::fromXml( owner, reader );
-    if (arcTag     == nodeName) shape =     ArcShape::fromXml( owner, reader );
-    if (lineTag    == nodeName) shape =    LineShape::fromXml( owner, reader );
-    if (termTag    == nodeName) shape =    TermShape::fromXml( owner, reader );
+  //   if (boxTag     == nodeName) shape =     BoxShape::fromXml( owner, reader );
+  //   if (ellipseTag == nodeName) shape = EllipseShape::fromXml( owner, reader );
+  //   if (arcTag     == nodeName) shape =     ArcShape::fromXml( owner, reader );
+  //   if (lineTag    == nodeName) shape =    LineShape::fromXml( owner, reader );
+  //   if (termTag    == nodeName) shape =    TermShape::fromXml( owner, reader );
 
-    if (shape == NULL)
-      cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
-           << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
+  //   if (shape == NULL)
+  //     cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
+  //          << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
 
-    return shape;
-  }
-
-
-  BoxShape* BoxShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 
-  {
-    int x1 = 0;
-    int y1 = 0;
-    int x2 = 0;
-    int y2 = 0;
-
-    xmlGetIntAttribute( reader, "x1", x1 );
-    xmlGetIntAttribute( reader, "y1", y1 );
-    xmlGetIntAttribute( reader, "x2", x2 );
-    xmlGetIntAttribute( reader, "y2", y2 );
-
-    return new BoxShape ( symbol, x1, y1, x2, y2 );
-  }
+  //   return shape;
+  // }
 
 
-  LineShape* LineShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 
-  {
-    int x1 = 0;
-    int y1 = 0;
-    int x2 = 0;
-    int y2 = 0;
+  // BoxShape* BoxShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 
+  // {
+  //   int x1 = 0;
+  //   int y1 = 0;
+  //   int x2 = 0;
+  //   int y2 = 0;
 
-    xmlGetIntAttribute( reader, "x1", x1 );
-    xmlGetIntAttribute( reader, "y1", y1 );
-    xmlGetIntAttribute( reader, "x2", x2 );
-    xmlGetIntAttribute( reader, "y2", y2 );
+  //   xmlGetIntAttribute( reader, "x1", x1 );
+  //   xmlGetIntAttribute( reader, "y1", y1 );
+  //   xmlGetIntAttribute( reader, "x2", x2 );
+  //   xmlGetIntAttribute( reader, "y2", y2 );
 
-    return new LineShape ( symbol, x1, y1, x2, y2 );
-  }
-
-
-  EllipseShape* EllipseShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )
-  {
-    int x1 = 0;
-    int y1 = 0;
-    int x2 = 0;
-    int y2 = 0;
-
-    xmlGetIntAttribute( reader, "x1", x1 );
-    xmlGetIntAttribute( reader, "y1", y1 );
-    xmlGetIntAttribute( reader, "x2", x2 );
-    xmlGetIntAttribute( reader, "y2", y2 );
-
-    return new EllipseShape ( symbol, x1, y1, x2, y2 );
-  }
+  //   return new BoxShape ( symbol, x1, y1, x2, y2 );
+  // }
 
 
-  ArcShape* ArcShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )
-  {
-    int x1    = 0;
-    int y1    = 0;
-    int x2    = 0;
-    int y2    = 0;
-    int start = 0;
-    int span  = 0;
+  // LineShape* LineShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 
+  // {
+  //   int x1 = 0;
+  //   int y1 = 0;
+  //   int x2 = 0;
+  //   int y2 = 0;
 
-    xmlGetIntAttribute( reader, "x1"   , x1 );
-    xmlGetIntAttribute( reader, "y1"   , y1 );
-    xmlGetIntAttribute( reader, "x2"   , x2 );
-    xmlGetIntAttribute( reader, "y2"   , y2 );
-    xmlGetIntAttribute( reader, "start", start );
-    xmlGetIntAttribute( reader, "span" , span );
+  //   xmlGetIntAttribute( reader, "x1", x1 );
+  //   xmlGetIntAttribute( reader, "y1", y1 );
+  //   xmlGetIntAttribute( reader, "x2", x2 );
+  //   xmlGetIntAttribute( reader, "y2", y2 );
 
-    return new ArcShape ( symbol, x1, y1, x2, y2, start, span );
-  }
+  //   return new LineShape ( symbol, x1, y1, x2, y2 );
+  // }
 
 
-  TermShape* TermShape::fromXml ( Symbol* owner, xmlTextReaderPtr reader ) 
-  {
-    int x1 = 0;
-    int y1 = 0;
+  // EllipseShape* EllipseShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )
+  // {
+  //   int x1 = 0;
+  //   int y1 = 0;
+  //   int x2 = 0;
+  //   int y2 = 0;
 
-    string termName  = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"  ) );
-    string termAlign = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"align" ) );
+  //   xmlGetIntAttribute( reader, "x1", x1 );
+  //   xmlGetIntAttribute( reader, "y1", y1 );
+  //   xmlGetIntAttribute( reader, "x2", x2 );
+  //   xmlGetIntAttribute( reader, "y2", y2 );
 
-    if (termName.empty()) {
-      cerr << "[ERROR] \"name\" attribute missing in <Term> tag (line:"
-           << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
-      return NULL;
-    }
-
-    NameAlign align = TopLeft;
-    if      (termAlign == "top_left"    ) align = TopLeft;
-    else if (termAlign == "top_right"   ) align = TopRight;
-    else if (termAlign == "bottom_right") align = BottomRight;
-    else if (termAlign == "bottom_left" ) align = BottomLeft;
-
-    xmlGetIntAttribute( reader, "x1", x1 );
-    xmlGetIntAttribute( reader, "y1", y1 );
-
-    return new TermShape ( owner, termName, x1, y1, align );
-  }
+  //   return new EllipseShape ( symbol, x1, y1, x2, y2 );
+  // }
 
 
-  std::ostream& operator<< ( std::ostream& stream, TermShape::NameAlign align )
-  {
-    switch ( align ) {
-      case TermShape::TopLeft:     stream << "top_left"; break;
-      case TermShape::TopRight:    stream << "top_right"; break;
-      case TermShape::BottomLeft:  stream << "bottom_left"; break;
-      case TermShape::BottomRight: stream << "bottom_right"; break;
-    }
-    return stream;
-  }
+  // ArcShape* ArcShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )
+  // {
+  //   int x1    = 0;
+  //   int y1    = 0;
+  //   int x2    = 0;
+  //   int y2    = 0;
+  //   int start = 0;
+  //   int span  = 0;
+
+  //   xmlGetIntAttribute( reader, "x1"   , x1 );
+  //   xmlGetIntAttribute( reader, "y1"   , y1 );
+  //   xmlGetIntAttribute( reader, "x2"   , x2 );
+  //   xmlGetIntAttribute( reader, "y2"   , y2 );
+  //   xmlGetIntAttribute( reader, "start", start );
+  //   xmlGetIntAttribute( reader, "span" , span );
+
+  //   return new ArcShape ( symbol, x1, y1, x2, y2, start, span );
+  // }
+
+
+  // TermShape* TermShape::fromXml ( Symbol* owner, xmlTextReaderPtr reader ) 
+  // {
+  //   int x1 = 0;
+  //   int y1 = 0;
+
+  //   string termName  = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"  ) );
+  //   string termAlign = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"align" ) );
+
+  //   if (termName.empty()) {
+  //     cerr << "[ERROR] \"name\" attribute missing in <Term> tag (line:"
+  //          << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
+  //     return NULL;
+  //   }
+
+  //   NameAlign align = TopLeft;
+  //   if      (termAlign == "top_left"    ) align = TopLeft;
+  //   else if (termAlign == "top_right"   ) align = TopRight;
+  //   else if (termAlign == "bottom_right") align = BottomRight;
+  //   else if (termAlign == "bottom_left" ) align = BottomLeft;
+
+  //   xmlGetIntAttribute( reader, "x1", x1 );
+  //   xmlGetIntAttribute( reader, "y1", y1 );
+
+  //   return new TermShape ( owner, termName, x1, y1, align );
+  // }
+
+
+  // std::ostream& operator<< ( std::ostream& stream, TermShape::NameAlign align )
+  // {
+  //   switch ( align ) {
+  //     case TermShape::TopLeft:     stream << "top_left"; break;
+  //     case TermShape::TopRight:    stream << "top_right"; break;
+  //     case TermShape::BottomLeft:  stream << "bottom_left"; break;
+  //     case TermShape::BottomRight: stream << "bottom_right"; break;
+  //   }
+  //   return stream;
+  // }

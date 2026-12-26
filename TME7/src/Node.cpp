@@ -9,6 +9,11 @@
 #include "Instance.h"
 #include "Cell.h"
 
+
+#include <iostream>
+
+using namespace std;
+
 namespace Netlist {
 
   using namespace std;

@@ -2,6 +2,10 @@
 
 #include "Point.h"
 #include "Cell.h"
+#include  "XmlUtil.h"
+#include <iostream>
+
+using namespace std;
 
 namespace Netlist {
 
