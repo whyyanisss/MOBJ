@@ -25,7 +25,7 @@ namespace Netlist {
         Direction    direction_;
         Type         type_;
         Net*         net_;
-        Node         nodeTerm;
+        NodeTerm     node_;
 
       public : 
 
@@ -40,7 +40,7 @@ namespace Netlist {
         inline        bool         isExternal   () const { return (type_ == External); };  
 
         inline const  std::string& getName      () const { return name_; };
-        inline        NodeTerm*        getNode      () { return &node_; };
+        inline        NodeTerm*    getNode      () { return &node_; };
         inline        Net*         getNet       () const { return net_; };
         inline        Cell*        getCell      () const { return (type_ == External) ?  static_cast<Cell*>(owner_) : nullptr; };
                       Cell*        getOwnerCell () const ; 
@@ -56,7 +56,7 @@ namespace Netlist {
         inline        void         setPosition  ( int x, int y ) { node_.setPosition(x, y);};
                       void         toXml        (std::ostream&) const;
         static        Term*        fromXml      ( Cell* cell, xmlTextReaderPtr reader );
-        inline        Type         tpType       (const std::string& text) { return (text == "External")? External : Internal ;}  ;     
+        static inline Type         toType       (const std::string& text) { return (text == "External")? External : Internal ;}  ;     
   };
 }
 #endif

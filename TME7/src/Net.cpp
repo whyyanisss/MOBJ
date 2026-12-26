@@ -22,12 +22,23 @@ namespace Netlist {
     }
     Net::~Net()
     {
+        for ( size_t i = 0; i != lines_.size(); ++i)
+        {
+            Line* currentLine = lines_.at(i);
+            if( currentLine != nullptr)
+            {
+                delete lines_.at(0);
+            }
+        }
         for( size_t i = 0 ; i != nodes_.size() ; ++i )
         {   
             Node* currentNode = nodes_.at(i);
-            if( currentNode != nullptr) 
+            NodeTerm* nodeTerm = dynamic_cast<NodeTerm*>(currentNode);
+            if( nodeTerm != nullptr) 
             {
-                currentNode -> getTerm() -> setNet(nullptr); 
+                nodeTerm -> getTerm() -> setNet(nullptr); 
+            } else {
+                delete currentNode;
             }
         }
         owner_ -> remove(this);
@@ -74,6 +85,13 @@ namespace Netlist {
             if(nodes_.at(i) != nullptr)
             {
                 nodes_.at(i) -> toXml(stream);
+            }
+        }
+        for(size_t i = 0; i != lines_.size(); ++i)
+        {
+            if(lines_.at(i) != nullptr)
+            {
+                lines_.at(i) -> toXml(stream);
             }
         }
         stream << --indent << "</net>\n";
@@ -137,5 +155,20 @@ namespace Netlist {
         return net;
     }
 
+    void  Net::add ( Line* line )
+    { if (line) lines_.push_back( line ); }
 
+    bool  Net::remove ( Line* line )
+    {
+        if (line) {
+            for ( vector<Line*>::iterator il = lines_.begin()
+                ; il != lines_.end() ; ++il ) {
+            if (*il == line) {
+                lines_.erase( il );
+                return true;
+            }
+            }
+        }
+        return false;
+    }
 }

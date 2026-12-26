@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <iosfwd>
+#include <libxml/xmlreader.h>
 
 namespace Netlist
 {

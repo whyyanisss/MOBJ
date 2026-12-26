@@ -42,7 +42,7 @@
                        )
         include_directories( ${SCHEMATIC_SOURCE_DIR} ${LIBXML2_INCLUDE_DIR} )
         add_executable ( tme7         ${cpps} )
-        target_link_libraries ( tme6 ${LIBXML2_LIBRARIES} )
+        target_link_libraries ( tme7 ${LIBXML2_LIBRARIES} )
                install ( TARGETS      tme7         DESTINATION bin )
                install ( FILES        ${includes}  DESTINATION include )
 
