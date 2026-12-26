@@ -26,6 +26,7 @@
                                       Symbol.h
                                       XmlUtil.h
                                       Box.h
+                                      Shape.h
                        )
 
                     set( cpps         Indentation.cpp
@@ -39,6 +40,7 @@
                                       Line.cpp
                                       XmlUtil.cpp
                                       Box.cpp
+                                      Shape.cpp
                        )
         include_directories( ${SCHEMATIC_SOURCE_DIR} ${LIBXML2_INCLUDE_DIR} )
         add_executable ( tme7         ${cpps} )

@@ -86,7 +86,7 @@ namespace Netlist {
     //<term name="cout" direction="Out" x="300" y="230"/>
     void  Term::toXml ( std::ostream& stream ) const
     {
-        stream << indent   << "<term name=\"" << name_ << "\" direction=\"" << toString(direction_) <<"\" x= \"" << getPosition().getX() << "\" y=\"" << getPosition().getY() << "\"/>\n";
+        stream << indent   << "<term name=\"" << name_ << "\" direction=\"" << toString(direction_) <<"\" x=\"" << getPosition().getX() << "\" y=\"" << getPosition().getY() << "\"/>\n";
     }
 
     
