@@ -34,8 +34,8 @@ namespace Netlist {
         if (termTag    == nodeName) shape =    TermShape::fromXml( owner, reader );
 
         if (shape == NULL)
-        cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
-            << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
+        std::cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
+            << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
 
         return shape;
     }
@@ -90,7 +90,7 @@ namespace Netlist {
     {
         stream << indent << "<ellipse x1=\""<< box_.getX1() << "\" y1=\"" << box_.getY1() << "\" x2=\"" << box_.getX2() << "\" y2=\"" << box_.getY2() << "\"/>\n";
     }
-    
+
     EllipseShape* EllipseShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )
     {
         int x1 = 0;
@@ -177,45 +177,60 @@ namespace Netlist {
         return new LineShape ( symbol, x1, y1, x2, y2 );
     }
 
+    TermShape::TermShape(Symbol* symbol , std::string name, int x1, int y1, NameAlign align )
+    :Shape(symbol), term_(symbol-> getCell()->getTerm(name)), x1_(x1), y1_(y1), align_(align)
+    {}
+
+    TermShape::~TermShape()
+    {}
+
+    Box TermShape::getBoundingBox() const
+    {
+        return Box(x1_,y1_,x1_,y1_);
+    }
+
+    // <term name="i0" x1="-20" y1="10" align="top_left"/>
+    void TermShape::toXml(std::ostream& stream) const
+    {
+        stream << indent << "<term name=\"" << term_ -> getName() << "\" x1=\""<< x1_ << "\" y1=\"" << y1_ << "\" align=\"" << align_ << "\"/>\n" ;
+    }
+
+    TermShape* TermShape::fromXml ( Symbol* owner, xmlTextReaderPtr reader ) 
+    {
+        int x1 = 0;
+        int y1 = 0;
+
+        std::string termName  = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"  ) );
+        std::string termAlign = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"align" ) );
+
+        if (termName.empty()) {
+        std::cerr << "[ERROR] \"name\" attribute missing in <Term> tag (line:"
+            << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+        return NULL;
+        }
+
+        NameAlign align = TopLeft;
+        if      (termAlign == "top_left"    ) align = TopLeft;
+        else if (termAlign == "top_right"   ) align = TopRight;
+        else if (termAlign == "bottom_right") align = BottomRight;
+        else if (termAlign == "bottom_left" ) align = BottomLeft;
+
+        xmlGetIntAttribute( reader, "x1", x1 );
+        xmlGetIntAttribute( reader, "y1", y1 );
+
+        return new TermShape ( owner, termName, x1, y1, align );
+    }
 
 
-
-    // TermShape* TermShape::fromXml ( Symbol* owner, xmlTextReaderPtr reader ) 
-    // {
-    //     int x1 = 0;
-    //     int y1 = 0;
-
-    //     string termName  = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"  ) );
-    //     string termAlign = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"align" ) );
-
-    //     if (termName.empty()) {
-    //     cerr << "[ERROR] \"name\" attribute missing in <Term> tag (line:"
-    //         << xmlTextReaderGetParserLineNumber(reader) << ")." << endl;
-    //     return NULL;
-    //     }
-
-    //     NameAlign align = TopLeft;
-    //     if      (termAlign == "top_left"    ) align = TopLeft;
-    //     else if (termAlign == "top_right"   ) align = TopRight;
-    //     else if (termAlign == "bottom_right") align = BottomRight;
-    //     else if (termAlign == "bottom_left" ) align = BottomLeft;
-
-    //     xmlGetIntAttribute( reader, "x1", x1 );
-    //     xmlGetIntAttribute( reader, "y1", y1 );
-
-    //     return new TermShape ( owner, termName, x1, y1, align );
-    // }
-
-
-    // std::ostream& operator<< ( std::ostream& stream, TermShape::NameAlign align )
-    // {
-    //     switch ( align ) {
-    //     case TermShape::TopLeft:     stream << "top_left"; break;
-    //     case TermShape::TopRight:    stream << "top_right"; break;
-    //     case TermShape::BottomLeft:  stream << "bottom_left"; break;
-    //     case TermShape::BottomRight: stream << "bottom_right"; break;
-    //     }
-    //     return stream;
-    // }
+    std::ostream& operator<< ( std::ostream& stream, TermShape::NameAlign align )
+    {
+        switch ( align ) {
+        case TermShape::TopLeft:     stream << "top_left"; break;
+        case TermShape::TopRight:    stream << "top_right"; break;
+        case TermShape::BottomLeft:  stream << "bottom_left"; break;
+        case TermShape::BottomRight: stream << "bottom_right"; break;
+        }
+        return stream;
+    }
 
 }

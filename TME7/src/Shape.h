@@ -77,6 +77,30 @@ namespace Netlist {
                  void       toXml          (std::ostream&) const ;
           static LineShape* fromXml        (Symbol* symbol, xmlTextReaderPtr reader ) ;
     } ;
+
+    class TermShape : public Shape{
+        public : 
+            enum NameAlign { TopLeft=1, TopRight =2, BottomLeft = 3, BottomRight = 4};
+
+                            TermShape      (Symbol* , std::string name, int x1_, int y1_, NameAlign align );
+                           ~TermShape      ();
+                 Term*      getTerm        () const;
+          inline int        getX1          () const { return x1_;}
+          inline int        getY1          () const { return y1_;}
+                 Box        getBoundingBox () const ;
+                 void       toXml          (std::ostream&) const ;
+          static TermShape* fromXml        (Symbol* symbol, xmlTextReaderPtr reader ) ;
+
+        private : 
+          Term*      term_;
+          int        x1_;
+          int        y1_;
+          NameAlign  align_;
+
+    };
+
+  std::ostream& operator<<     ( std::ostream& stream, TermShape::NameAlign align );
+
 }
 
 #endif
