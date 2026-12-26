@@ -22,13 +22,9 @@ namespace Netlist {
     }
     Net::~Net()
     {
-        for ( size_t i = 0; i != lines_.size(); ++i)
+        while(not lines_.empty())
         {
-            Line* currentLine = lines_.at(i);
-            if( currentLine != nullptr)
-            {
-                delete lines_.at(0);
-            }
+            delete lines_.at(0);
         }
         for( size_t i = 0 ; i != nodes_.size() ; ++i )
         {   
@@ -171,4 +167,12 @@ namespace Netlist {
         }
         return false;
     }
+
+    Node* Net::getNode (unsigned int id)
+    {
+        if(id >= nodes_.size()) 
+            return nullptr;
+        else
+            return nodes_.at(id);
+    };
 }
