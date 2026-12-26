@@ -84,7 +84,7 @@ namespace Netlist {
 
                             TermShape      (Symbol* , std::string name, int x1_, int y1_, NameAlign align );
                            ~TermShape      ();
-                 Term*      getTerm        () const;
+          inline Term*      getTerm        () const { return term_; };
           inline int        getX1          () const { return x1_;}
           inline int        getY1          () const { return y1_;}
                  Box        getBoundingBox () const ;

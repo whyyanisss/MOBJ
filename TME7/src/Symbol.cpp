@@ -36,6 +36,7 @@ namespace Netlist {
             if( shapes_.at(i) == shape)
             {
                 shapes_.erase(shapes_.begin()+i);
+                break;
             }
         }
     }

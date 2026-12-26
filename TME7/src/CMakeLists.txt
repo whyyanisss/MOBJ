@@ -38,6 +38,7 @@
                                       Cell.cpp
                                       Main.cpp
                                       Line.cpp
+                                      Symbol.cpp
                                       XmlUtil.cpp
                                       Box.cpp
                                       Shape.cpp
